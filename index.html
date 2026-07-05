@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no" />
+  <title>Whack — Whack-A-Mole</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app" id="app">
+    <header class="topbar">
+      <h1 class="logo">WHACK<span>·A·MOLE</span></h1>
+      <div class="controls">
+        <div class="difficulty" role="group" aria-label="Difficulty">
+          <button class="diff-btn" data-difficulty="easy" type="button">Easy</button>
+          <button class="diff-btn is-active" data-difficulty="normal" type="button">Normal</button>
+          <button class="diff-btn" data-difficulty="hard" type="button">Hard</button>
+        </div>
+        <div class="toggles">
+          <button class="icon-btn" id="soundToggle" type="button" aria-pressed="true" title="Toggle sound">
+            <span class="icon-on">🔊</span><span class="icon-off">🔇</span>
+          </button>
+          <button class="icon-btn" id="themeToggle" type="button" title="Switch theme">🎨</button>
+        </div>
+      </div>
+    </header>
+
+    <section class="stats" aria-label="Game statistics">
+      <div class="stat"><span class="stat-label">Score</span><span class="stat-value" id="score">0</span></div>
+      <div class="stat"><span class="stat-label">Time</span><span class="stat-value" id="timer">30</span></div>
+      <div class="stat"><span class="stat-label">High Score</span><span class="stat-value" id="highScore">0</span></div>
+      <div class="stat"><span class="stat-label">Combo</span><span class="stat-value" id="combo">x1</span></div>
+      <div class="stat"><span class="stat-label">Accuracy</span><span class="stat-value" id="accuracy">100%</span></div>
+    </section>
+
+    <main class="board-wrap">
+      <div class="board" id="board" aria-label="Game board"></div>
+
+      <!-- Start overlay -->
+      <div class="overlay is-visible" id="startOverlay">
+        <div class="panel">
+          <h2>Ready to Whack?</h2>
+          <p>Smack the moles before they duck! Hit <b>golden</b> moles for bonus points and avoid the <b>bombs</b>.</p>
+          <ul class="legend">
+            <li><span class="chip mole"></span> Mole <em>+points</em></li>
+            <li><span class="chip gold"></span> Golden <em>bonus</em></li>
+            <li><span class="chip bomb"></span> Bomb <em>penalty</em></li>
+          </ul>
+          <button class="btn btn-primary" id="startBtn" type="button">Start Game</button>
+        </div>
+      </div>
+
+      <!-- Pause overlay -->
+      <div class="overlay" id="pauseOverlay">
+        <div class="panel">
+          <h2>Paused</h2>
+          <p>Take a breath. The moles will wait.</p>
+          <button class="btn btn-primary" id="resumeBtn" type="button">Resume</button>
+          <button class="btn btn-ghost" id="quitBtn" type="button">Quit to Menu</button>
+        </div>
+      </div>
+
+      <!-- Game over overlay -->
+      <div class="overlay" id="overOverlay">
+        <div class="panel">
+          <h2 id="overTitle">Time's Up!</h2>
+          <p class="final-score">Score: <b id="finalScore">0</b></p>
+          <div class="final-stats">
+            <div><span>Hits</span><b id="statHits">0</b></div>
+            <div><span>Misses</span><b id="statMisses">0</b></div>
+            <div><span>Accuracy</span><b id="statAccuracy">0%</b></div>
+            <div><span>Best Combo</span><b id="statCombo">x0</b></div>
+          </div>
+          <p class="new-best" id="newBest" hidden>🏆 New High Score!</p>
+          <button class="btn btn-primary" id="playAgainBtn" type="button">Play Again</button>
+        </div>
+      </div>
+    </main>
+
+    <footer class="gamebar">
+      <button class="btn btn-primary" id="pauseBtn" type="button" disabled>Pause</button>
+      <button class="btn btn-ghost" id="restartBtn" type="button">Restart</button>
+      <span class="streak" id="streakBox">🔥 Streak: <b id="streak">0</b></span>
+    </footer>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
